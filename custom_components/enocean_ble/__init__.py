@@ -20,8 +20,7 @@ from .const import (
     MANUFACTURER_ID,
     BUTTON_NAMES,
     ENERGY_BAR,
-    EVENT_BUTTON_PRESSED,
-    EVENT_BUTTON_RELEASED,
+    EVENT_ENOCEAN_BLE,
     DATA_TELEGRAM_MIN_LENGTH,
     COMMISSIONING_TELEGRAM_LENGTH,
     SIGNATURE_LENGTH,
@@ -137,12 +136,13 @@ def _process_commissioning_telegram(
     
     # Fire a commissioning event
     event_data = {
+        "type": "commissioned",
         "device_id": entry.entry_id,
         "address": address,
         "source_address": source_address_hex,
         "sequence_counter": sequence_counter,
     }
-    hass.bus.async_fire(f"{DOMAIN}_commissioned", event_data)
+    hass.bus.async_fire(EVENT_ENOCEAN_BLE, event_data)
 
 
 def _verify_signature(
@@ -249,26 +249,28 @@ def _process_data_telegram(
             active_buttons.append(button_name)
     
     # Fire events
-    event_type = EVENT_BUTTON_PRESSED if is_pressed else EVENT_BUTTON_RELEASED
+    # event_type = EVENT_BUTTON_PRESSED if is_pressed else EVENT_BUTTON_RELEASED
     
     for button_name in active_buttons:
         event_data = {
+            "type": "press" if is_pressed else "release",
             "device_id": entry.entry_id,
             "address": address,
             "button": button_name,
             "action": "press" if is_pressed else "release",
         }
-        hass.bus.async_fire(event_type, event_data)
+        hass.bus.async_fire(EVENT_ENOCEAN_BLE, event_data)
     
     # If no specific button detected but energy bar triggered, still fire event
     if not active_buttons and is_pressed:
         event_data = {
+            "type": "press",
             "device_id": entry.entry_id,
             "address": address,
             "button": "unknown",
             "action": "press",
         }
-        hass.bus.async_fire(event_type, event_data)
+        hass.bus.async_fire(EVENT_ENOCEAN_BLE, event_data)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:

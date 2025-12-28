@@ -15,8 +15,8 @@ from homeassistant.helpers.device_registry import DeviceInfo
 
 from .const import (
     DOMAIN,
-    EVENT_BUTTON_PRESSED,
-    EVENT_BUTTON_RELEASED,
+    DOMAIN,
+    EVENT_ENOCEAN_BLE,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -107,10 +107,7 @@ class EnoceanBleButtonEvent(EventEntity):
             })
             self.async_write_ha_state()
         
-        # Listen for both press and release events
+        # Listen for the consolidated event
         self.async_on_remove(
-            self.hass.bus.async_listen(EVENT_BUTTON_PRESSED, handle_button_event)
-        )
-        self.async_on_remove(
-            self.hass.bus.async_listen(EVENT_BUTTON_RELEASED, handle_button_event)
+            self.hass.bus.async_listen(EVENT_ENOCEAN_BLE, handle_button_event)
         )

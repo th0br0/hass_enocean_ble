@@ -1,5 +1,7 @@
 # EnOcean PTM216B BLE for Home Assistant
 
+This was entirely vibe coded over the course of about 90 minutes using Opus (until I ran into rate limits, thanks free plan!) and Gemini 3 Pro using the rather awesome antigravity.google
+
 Custom component for EnOcean PTM216B Bluetooth Pushbutton Transmitter Modules.
 
 ## Features
@@ -29,12 +31,23 @@ Custom component for EnOcean PTM216B Bluetooth Pushbutton Transmitter Modules.
 2. The integration will detect the commissioning telegram, save the security key, and turn the "Commissioned" sensor to `On`.
 
 ## Events
-The integration fires `enocean_ble_button_pressed` events.
+The integration fires a single `enocean_ble_event` which covers both button presses and commission events.
 
+### Button Events
 ```yaml
-event_type: enocean_ble_button_pressed
+event_type: enocean_ble_event
 data:
+  type: "press" (or "release")
   address: "E2:15:..."
   button: "button_a0"
   action: "press"
+```
+
+### Commissioning Events
+```yaml
+event_type: enocean_ble_event
+data:
+  type: "commissioned"
+  address: "E2:15:..."
+  source_address: "..."
 ```

@@ -21,8 +21,8 @@ BUTTON_NAMES = {
 }
 
 # Event types
-EVENT_BUTTON_PRESSED = f"{DOMAIN}_button_pressed"
-EVENT_BUTTON_RELEASED = f"{DOMAIN}_button_released"
+# Event types
+EVENT_ENOCEAN_BLE = f"{DOMAIN}_event"
 
 # Data telegram constants
 # Data telegram constants

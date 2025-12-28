@@ -12,7 +12,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.device_registry import DeviceInfo
 
-from .const import DOMAIN
+from .const import DOMAIN, EVENT_ENOCEAN_BLE
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -83,9 +83,12 @@ class EnoceanBleCommissionedSensor(BinarySensorEntity):
         @callback
         def handle_commissioned(event) -> None:
             """Handle commissioning event."""
+            if event.data.get("type") != "commissioned":
+                return
+                
             if event.data.get("address", "").upper() == self._address.upper():
                 self.async_write_ha_state()
         
         self.async_on_remove(
-            self._hass.bus.async_listen(f"{DOMAIN}_commissioned", handle_commissioned)
+            self._hass.bus.async_listen(EVENT_ENOCEAN_BLE, handle_commissioned)
         )
