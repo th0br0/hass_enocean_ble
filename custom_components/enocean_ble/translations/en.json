@@ -1,0 +1,72 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "Select EnOcean BLE Device",
+                "description": "Select a discovered PTM216B device to add.",
+                "data": {
+                    "address": "Device"
+                }
+            },
+            "bluetooth_confirm": {
+                "title": "Confirm Device",
+                "description": "Do you want to add the EnOcean PTM216B device '{name}'?",
+                "data": {
+                    "name": "Device Name"
+                }
+            }
+        },
+        "abort": {
+            "already_configured": "Device is already configured",
+            "no_devices_found": "No EnOcean BLE devices found. Make sure your PTM216B is in range and press a button to transmit."
+        }
+    },
+    "entity": {
+        "event": {
+            "button_a0": {
+                "name": "Button A0",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "press": "Pressed",
+                            "release": "Released"
+                        }
+                    }
+                }
+            },
+            "button_a1": {
+                "name": "Button A1",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "press": "Pressed",
+                            "release": "Released"
+                        }
+                    }
+                }
+            },
+            "button_b0": {
+                "name": "Button B0",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "press": "Pressed",
+                            "release": "Released"
+                        }
+                    }
+                }
+            },
+            "button_b1": {
+                "name": "Button B1",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "press": "Pressed",
+                            "release": "Released"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "domain": "enocean_ble",
+  "name": "EnOcean BLE",
+  "version": "1.0.0",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/th0br0/enocean-ble",
+  "iot_class": "local_push",
+  "bluetooth": [
+    {
+      "manufacturer_id": 986,
+      "connectable": false
+    }
+  ],
+  "requirements": []
+}
